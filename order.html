@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en-UK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Now | O'xela Upright Kitchen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        :root { --brand-red: #c0392b; --brand-green: #27ae60; --brand-gold: #d4af37; --bg-cream: #fdfaf7; }
+        body { background-color: var(--bg-cream); margin: 0; font-family: 'Poppins', sans-serif; color: #333; }
+        
+        header { background: var(--brand-red); padding: 15px 0; border-bottom: 4px solid var(--brand-green); position: sticky; top: 0; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: white; font-weight: 900; }
+        nav ul { list-style: none; display: flex; gap: 15px; margin: 0; padding: 0; }
+        nav ul li a { text-decoration: none; color: white; font-size: 0.85rem; }
+        
+        .order-card { background: white; padding: 35px; border-radius: 25px; max-width: 650px; margin: 30px auto; box-shadow: 0 20px 50px rgba(0,0,0,0.08); border-top: 8px solid var(--brand-red); }
+        .status-banner { text-align: center; padding: 10px; border-radius: 10px; margin-bottom: 20px; font-weight: 600; font-size: 0.85rem; }
+        .open { background: #e8f5e9; color: #2e7d32; }
+        .closed { background: #ffebee; color: #c62828; }
+
+        label { display: block; margin-top: 15px; font-size: 0.8rem; font-weight: 600; color: #555; text-transform: uppercase; }
+        input, select, textarea { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; box-sizing: border-box; }
+        
+        /* CUSTOM LOCATION & SPECIAL ORDER BOXES */
+        .special-box, .custom-loc-box { background: #fffcf5; border: 1.5px solid var(--brand-gold); padding: 15px; margin-top: 20px; border-radius: 15px; }
+        .custom-loc-box { display: none; border-color: var(--brand-green); background: #f0fff4; }
+
+        .btn-add { background: var(--brand-red); color: white; border: none; padding: 14px; width: 100%; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        .basket-box { background: #fafafa; border: 1px solid #eee; padding: 20px; border-radius: 15px; margin-top: 20px; }
+        .basket-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+        .total-row { font-size: 1.5rem; font-weight: 800; color: var(--brand-green); text-align: right; margin-top: 15px; font-family: 'Playfair Display', serif; }
+        
+        #foodPreviewImg { width: 100%; height: 200px; object-fit: cover; border-radius: 15px; margin-bottom: 20px; border: 3px solid #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .btn-pay { background: var(--brand-green); color: white; border: none; padding: 18px; width: 100%; border-radius: 12px; font-weight: 800; cursor: pointer; margin-top: 25px; font-size: 1.1rem; }
+        
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
+        .timer-box { font-size: 2.2rem; font-weight: bold; color: var(--brand-red); margin: 15px 0; background: #fff1f0; padding: 10px; border-radius: 10px; display: inline-block; min-width: 120px; }
+        .acc-highlight { border: 2px dashed var(--brand-gold); background: #fffef0; padding: 15px; margin: 15px 0; border-radius: 12px; }
+    </style>
+</head>
+<body>
+
+<div id="paymentOverlay" class="overlay"></div>
+
+<header>
+    <nav>
+        <div class="logo">O'XELA KITCHEN</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Snacks.html">Snacks</a></li>
+            <li><a href="order.html">Order</a></li>
+            <li><a href="complaint.html">Help</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="order-card">
+    <div id="statusBanner" class="status-banner">Checking...</div>
+    <img id="foodPreviewImg" src="image/logo.png">
+
+    <form id="orderForm" onsubmit="handleOrderSubmit(event)">
+        <div style="display:flex; gap:10px;">
+            <div style="flex:3;">
+                <label>Menu Item</label>
+                <select id="dishSelect" onchange="updateImage()">
+                    <option value="" data-price="0" data-img="image/logo.png">-- Select Meal --</option>
+                    <optgroup label="Rice Dishes">
+                        <option value="Ofada Rice" data-price="3500" data-img="image/Ofada.jpeg">Ofada Rice - N3,500</option>
+                        <option value="Native Rice" data-price="2200" data-img="image/Native.jpeg">Native Rice - N2,200</option>
+                        <option value="Jollof Rice" data-price="2500" data-img="image/Jollof rice.jpeg">Jollof Rice - N2,500</option>
+                        <option value="Fried Rice" data-price="2500" data-img="image/Fried .jpeg">Fried Rice - N2,500</option>
+                        <option value="Coconut Rice" data-price="2800" data-img="image/Coconut .jpeg">Coconut Rice - N2,800</option>
+                        <option value="White Rice" data-price="2000" data-img="image/White.jpeg">White Rice - N2,000</option>
+                    </optgroup>
+                    <optgroup label="Soups">
+                        <option value="Afang Soup" data-price="2500" data-img="image/Afang.jpeg">Afang Soup - N2,500</option>
+                        <option value="Edikaihikon" data-price="2500" data-img="image/Edikaihikon.jpeg">Edikaihikon Soup - N2,500</option>
+                        <option value="Egusi Soup" data-price="1500" data-img="image/Egusi.jpeg">Egusi Soup - N1,500</option>
+                        <option value="Banga Soup" data-price="2000" data-img="image/Banga.jpeg">Banga Soup - N2,000</option>
+                        <option value="Okra Soup" data-price="1200" data-img="image/Okra.jpeg">Okra Soup - N1,200</option>
+                        <option value="Bitter Leaf" data-price="1800" data-img="image/Bitter leaf.jpeg">Bitter Leaf Soup - N1,800</option>
+                        <option value="Oha Soup" data-price="2000" data-img="image/Oha.jpeg">Oha Soup - N2,000</option>
+                    </optgroup>
+                    <optgroup label="Swallow">
+                        <option value="Pounded Yam" data-price="1000" data-img="image/Pounded yam...jpeg">Pounded Yam - N1,000</option>
+                        <option value="Amala" data-price="700" data-img="image/Amala.jpeg">Amala - N700</option>
+                        <option value="Plantain Flour" data-price="1200" data-img="image/Plantain.jpeg">Plantain Flour - N1,200</option>
+                        <option value="Eba" data-price="500" data-img="image/eba.jpeg">Eba - N500</option>
+                        <option value="Semovita" data-price="800" data-img="image/semovita.jpeg">Semovita - N800</option>
+                    </optgroup>
+                    <optgroup label="Snacks">
+                        <option value="Scotch Egg" data-price="800" data-img="image/Scotch egg.jpg">Scotch Egg - N800</option>
+                        <option value="Meat Pie" data-price="700" data-img="image/meat pie.jpg">Meat Pie - N700</option>
+                        <option value="Chicken Pie" data-price="900" data-img="image/Chicken pie.jpg">Chicken Pie - N900</option>
+                        <option value="Moin Moin" data-price="700" data-img="image/moi moi.jpeg">Moin Moin - N700</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div style="flex:1;"><label>Qty</label><input type="number" id="itemQty" value="1" min="1"></div>
+        </div>
+
+        <button type="button" class="btn-add" onclick="addItem()">+ Add to Basket</button>
+
+        <div class="basket-box">
+            <div id="basketDisplay">Your basket is empty</div>
+            <label style="margin-top:15px;">Delivery Zone</label>
+            <select id="zoneSelect" onchange="toggleCustomLoc(); refreshBasket();">
+                <option value="0">Self-Pickup - N0</option>
+                <option value="1000">Wuse I & II - N1,000</option>
+                <option value="1500">Garki / Maitama - N1,500</option>
+                <option value="OTHER">Other Areas (Negotiate Price)</option>
+            </select>
+            
+            <div id="customLocBox" class="custom-loc-box">
+                <label style="color:var(--brand-green);">Where are you located?</label>
+                <input type="text" id="customLocationInput" placeholder="Enter your specific area in Abuja">
+            </div>
+
+            <div class="total-row">Total: <span id="totalTxt">N0</span></div>
+        </div>
+
+        <div class="special-box">
+            <label style="color:var(--brand-red);">Special Instructions</label>
+            <textarea id="specialNotes" placeholder="Example: No pepper, deliver at 2pm..."></textarea>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:10px;">
+            <input type="text" id="cName" placeholder="Full Name" required>
+            <input type="tel" id="cPhone" placeholder="Phone Number" required>
+        </div>
+        <textarea id="cAddress" placeholder="Full Home/Office Address" required style="height:60px;"></textarea>
+
+        <button type="submit" class="btn-pay">💳 Checkout & Pay</button>
+    </form>
+</div>
+
+<script>
+    let basket = [];
+    const CONFIG = { phone: '2348143638873' };
+    const accounts = [
+        { bank: "OPAY", num: "8143638873", name: "Simeon John Ogbokpo" },
+        { bank: "Kuda", num: "2043638873", name: "O'xela Kitchen" },
+        { bank: "Moniepoint", num: "5143638873", name: "Simeon Ogbokpo" },
+        { bank: "Access Bank", num: "0143638873", name: "O'xela Upright" },
+        { bank: "Palmpay", num: "9143638873", name: "O'xela Orders" }
+    ];
+
+    function toggleCustomLoc() {
+        const val = document.getElementById('zoneSelect').value;
+        document.getElementById('customLocBox').style.display = (val === "OTHER") ? "block" : "none";
+    }
+
+    function updateImage() {
+        const sel = document.getElementById('dishSelect');
+        document.getElementById('foodPreviewImg').src = sel.options[sel.selectedIndex].dataset.img || 'image/logo.png';
+    }
+
+    function addItem() {
+        const sel = document.getElementById('dishSelect');
+        if(!sel.value) return;
+        basket.push({ 
+            name: sel.value, 
+            price: parseInt(sel.options[sel.selectedIndex].dataset.price), 
+            qty: parseInt(document.getElementById('itemQty').value), 
+            total: parseInt(sel.options[sel.selectedIndex].dataset.price) * parseInt(document.getElementById('itemQty').value) 
+        });
+        refreshBasket();
+    }
+
+    function refreshBasket() {
+        const cont = document.getElementById('basketDisplay');
+        const zone = document.getElementById('zoneSelect').value;
+        cont.innerHTML = ""; let sub = 0;
+        basket.forEach((it, idx) => {
+            sub += it.total;
+            cont.innerHTML += `<div class="basket-item"><span>${it.name} (x${it.qty})</span><span>N${it.total.toLocaleString()} <button type="button" onclick="basket.splice(${idx},1);refreshBasket()" style="border:none; color:red; background:none; cursor:pointer;">×</button></span></div>`;
+        });
+        const fee = (zone === "OTHER" || isNaN(zone)) ? 0 : parseInt(zone);
+        document.getElementById('totalTxt').innerText = `N${(sub + fee).toLocaleString()}${zone === "OTHER" ? " + Delivery" : ""}`;
+    }
+
+    function handleOrderSubmit(e) {
+        e.preventDefault();
+        if(basket.length === 0) return alert("Basket is empty!");
+        const acc = accounts[Math.floor(Math.random() * accounts.length)];
+        const overlay = document.getElementById('paymentOverlay');
+        overlay.style.display = 'flex';
+        overlay.innerHTML = `<div style="background:white; padding:35px; border-radius:25px; text-align:center; max-width:400px; box-shadow:0 10px 50px rgba(0,0,0,0.5);">
+            <h2 style="color:var(--brand-red); font-family:'Playfair Display';">Confirm Transfer</h2>
+            <div class="acc-highlight">
+                <span style="font-size:0.7rem; color:#888;">Bank: ${acc.bank}</span><br>
+                <b style="font-size:1.8rem; color:var(--brand-red);">${acc.num}</b><br>
+                <small>Account: ${acc.name}</small>
+            </div>
+            <div class="timer-box" id="timerDisplay">30:00</div>
+            <button onclick="printReceipt()" style="background:var(--brand-green); color:white; border:none; padding:18px; width:100%; border-radius:12px; font-weight:800; cursor:pointer;">I HAVE PAID - DOWNLOAD RECEIPT</button>
+        </div>`;
+        startCountdown(1800);
+    }
+
+    function startCountdown(timer) {
+        const display = document.getElementById('timerDisplay');
+        const interval = setInterval(() => {
+            let mins = Math.floor(timer / 60);
+            let secs = timer % 60;
+            display.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            if (--timer < 0) clearInterval(interval);
+        }, 1000);
+    }
+
+    function printReceipt() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        const now = new Date();
+        const dateKey = now.getFullYear().toString() + (now.getMonth()+1).toString().padStart(2,'0') + now.getDate().toString().padStart(2,'0');
+        let seq = parseInt(localStorage.getItem('ox_seq')) || 0;
+        if(localStorage.getItem('ox_date') !== dateKey) { seq = 0; localStorage.setItem('ox_date', dateKey); }
+        seq++; localStorage.setItem('ox_seq', seq);
+        const orderID = `OX-${dateKey}-${seq.toString().padStart(2, '0')}`;
+
+        let subtotal = 0;
+        basket.forEach(it => subtotal += it.total);
+        const zoneVal = document.getElementById('zoneSelect').value;
+        const fee = (zoneVal === "OTHER") ? 0 : parseInt(zoneVal);
+        const locName = (zoneVal === "OTHER") ? document.getElementById('customLocationInput').value : document.getElementById('zoneSelect').options[document.getElementById('zoneSelect').selectedIndex].text;
+
+        // PDF HEADER
+        doc.setFillColor(192, 57, 43); doc.rect(0, 0, 210, 45, 'F');
+        doc.setTextColor(255); doc.setFont("playfair", "bold"); doc.setFontSize(26);
+        doc.text("O'XELA UPRIGHT KITCHEN", 105, 25, { align: "center" });
+        doc.setFontSize(10); doc.text("ORDER ID: " + orderID, 105, 35, { align: "center" });
+
+        // DETAILS
+        doc.setTextColor(40); doc.setFontSize(10); doc.setDrawColor(192, 57, 43); doc.setLineWidth(0.2);
+        doc.text("CUSTOMERS DETAILS", 20, 60); doc.line(20, 62, 190, 62);
+        doc.setFont("helvetica", "normal");
+        doc.text(`Name: ${document.getElementById('cName').value}`, 20, 70);
+        doc.text(`Phone: ${document.getElementById('cPhone').value}`, 20, 76);
+        doc.text(`Area: ${locName}`, 20, 82);
+        doc.text(`Address: ${document.getElementById('cAddress').value}`, 20, 88);
+
+        // ITEMS TABLE
+        let y = 105;
+        doc.setDrawColor(39, 174, 96); doc.line(20, y, 190, y);
+        doc.setFont("helvetica", "bold"); doc.text("ITEM", 25, y+6); doc.text("QTY", 120, y+6); doc.text("PRICE", 165, y+6);
+        doc.line(20, y+9, 190, y+9);
+        doc.setFont("helvetica", "normal"); y += 15;
+        basket.forEach(it => {
+            doc.text(it.name, 25, y); doc.text(it.qty.toString(), 122, y); doc.text(`N${it.total.toLocaleString()}`, 165, y);
+            y += 8;
+        });
+
+        // TOTAL
+        doc.setDrawColor(192, 57, 43); doc.line(110, y, 190, y);
+        doc.setFontSize(15); doc.setFont("helvetica", "bold"); doc.setTextColor(39, 174, 96);
+        doc.text(`TOTAL PAID: N${(subtotal + fee).toLocaleString()}`, 112, y + 12);
+        
+        doc.save(`${orderID}.pdf`);
+        location.reload();
+        
+    }
+// --- START OF WHATSAPP MESSAGE CODE ---
+
+// 1. Gather the necessary data from your existing variables
+const customerName = document.getElementById('cName').value;
+const customerPhone = document.getElementById('cPhone').value;
+const customerAddress = document.getElementById('cAddress').value;
+const specialNotes = document.getElementById('specialNotes').value || "None";
+const zoneSelect = document.getElementById('zoneSelect');
+const zoneName = zoneSelect.options[zoneSelect.selectedIndex].text;
+const zoneVal = zoneSelect.value;
+const customLoc = document.getElementById('customLocationInput').value;
+
+// 2. Format the items list from the basket array
+let itemsString = "";
+let subtotal = 0;
+basket.forEach(it => {
+    subtotal += it.total;
+    itemsString += `• ${it.name} (x${it.qty}) - N${it.total.toLocaleString()}\n`;
+});
+
+const fee = (zoneVal === "OTHER") ? 0 : parseInt(zoneVal);
+const totalAmount = subtotal + fee;
+const dateTimeString = new Date().toLocaleString();
+
+// 3. Construct the formatted message (URL Encoded)
+const whatsappMsg = `*ORDER CONFIRMED - O'XELA KITCHEN*%0A` +
+    `----------------------------------%0A` +
+    `*Order ID:* ${orderID}%0A` +
+    `*Date:* ${dateTimeString}%0A%0A` +
+    `*CUSTOMER DETAILS*%0A` +
+    `Name: ${customerName}%0A` +
+    `Phone: ${customerPhone}%0A` +
+    `Address: ${customerAddress}%0A` +
+    `${zoneVal === "OTHER" ? `*Specific Location:* ${customLoc}%0A` : ""}` +
+    `----------------------------------%0A` +
+    `*ITEMS ORDERED*%0A${itemsString}%0A` +
+    `*Instructions:* ${specialNotes}%0A` +
+    `----------------------------------%0A` +
+    `*Subtotal:* N${subtotal.toLocaleString()}%0A` +
+    `*Delivery (${zoneName}):* N${fee.toLocaleString()}%0A` +
+    `*TOTAL PAID:* N${totalAmount.toLocaleString()}%0A%0A` +
+    `_I have completed the bank transfer. Please process my order immediately._`;
+
+// 4. Trigger the redirect
+window.open(`https://wa.me/${CONFIG.phone}?text=${whatsappMsg}`);
+
+// --- END OF WHATSAPP MESSAGE CODE ---
+    function checkTime() {
+        const hr = new Date().getHours();
+        const isOpen = hr >= 8 && hr < 21;
+        const b = document.getElementById('statusBanner');
+        b.innerText = isOpen ? "✅ WE ARE OPEN (8AM-9PM)" : "😴 CLOSED(8AM-9PM)";
+        b.className = "status-banner " + (isOpen ? "open" : "closed");
+    }
+    window.onload = checkTime;
+</script>
+</body>
+</html>

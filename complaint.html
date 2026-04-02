@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-UK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Support | O'xela Upright Kitchen Abuja</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #fdfaf7; margin: 0; font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+
+        /* --- NAVIGATION --- */
+        header { background: #c0392b; padding: 15px 0; border-bottom: 4px solid #27ae60; position: sticky; top: 0; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: white; font-weight: bold; }
+        nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
+        nav ul li a { text-decoration: none; color: white; font-weight: 500; font-size: 0.9rem; transition: 0.3s; }
+
+        /* --- COMPLAINT SECTION --- */
+        .complaint-section { padding: 60px 20px; min-height: 80vh; }
+        .complaint-card {
+            background: white; padding: 40px; border-radius: 20px;
+            max-width: 550px; margin: 0 auto;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            border-top: 5px solid #c0392b;
+        }
+        
+        .complaint-card h2 { text-align: center; color: #333; font-family: 'Playfair Display', serif; margin-top: 0; }
+        .complaint-card p { text-align: center; color: #666; font-size: 0.9rem; margin-bottom: 30px; }
+
+        label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem; color: #444; }
+        
+        input, select, textarea {
+            width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #ddd;
+            font-family: 'Poppins', sans-serif; box-sizing: border-box;
+            margin-bottom: 20px; outline: none; transition: 0.3s;
+        }
+        input:focus, select:focus, textarea:focus { border-color: #27ae60; }
+
+        .submit-complaint-btn {
+            width: 100%; background: #c0392b; color: white; padding: 16px;
+            border: none; border-radius: 10px; font-weight: bold; cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-complaint-btn:hover { background: #a93226; }
+
+        /* --- SUCCESS POP-UP (OVERLAY) --- */
+        #successOverlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); display: none; justify-content: center;
+            align-items: center; z-index: 2000;
+        }
+        .success-box {
+            background: white; padding: 40px; border-radius: 20px; text-align: center;
+            max-width: 400px; width: 90%; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .success-box h3 { color: #27ae60; font-size: 1.5rem; margin-bottom: 10px; }
+        .success-box p { color: #555; margin-bottom: 25px; }
+        .home-link {
+            display: inline-block; background: #27ae60; color: white; padding: 12px 25px;
+            text-decoration: none; border-radius: 8px; font-weight: bold;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        footer { background: #333; color: white; padding: 40px 20px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div id="successOverlay">
+        <div class="success-box">
+            <div style="font-size: 50px;">✅</div>
+            <h3>Report Submitted!</h3>
+            <p>Your message has been prepared for WhatsApp. We will look into this immediately to serve you better.</p>
+            <a href="index.html" class="home-link">Return to Home</a>
+        </div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">O'xela Kitchen</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Dishes.html">Dishes</a></li>
+                <li><a href="order.html">Order Now</a></li>
+                <li><a href="Snacks.html">Snacks</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="complaint-section">
+        <div class="complaint-card">
+            <h2>We Value Your Feedback</h2>
+            <p>Something went wrong? Tell us about it and we'll make it right.</p>
+
+            <form id="complaintForm">
+                <label>Your Full Name</label>
+                <input type="text" id="custName" placeholder="Enter your name" required>
+
+                <label>Order Number (If any)</label>
+                <input type="text" id="orderID" placeholder="e.g. #OX-20260331-01">
+
+                <label>Type of Issue</label>
+                <select id="issueType" required>
+                    <option value="">-- Select an Option --</option>
+                    <option value="Food Quality">Food Quality / Taste</option>
+                    <option value="Late Delivery">Late Delivery</option>
+                    <option value="Missing Item">Missing Item in Order</option>
+                    <option value="Wrong Order">Received Wrong Order</option>
+                    <option value="Staff Behavior">Staff Behavior</option>
+                </select>
+
+                <label>Tell us more</label>
+                <textarea id="complaintDetails" rows="4" placeholder="Describe what happened..." required></textarea>
+
+                <button type="submit" class="submit-complaint-btn">Send Report</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 O'xela Upright Kitchen | Customer Support</p>
+    </footer>
+
+    <script>
+        document.getElementById('complaintForm').onsubmit = function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('custName').value;
+            const orderID = document.getElementById('orderID').value || "None";
+            const issue = document.getElementById('issueType').value;
+            const details = document.getElementById('complaintDetails').value;
+
+            const message = `*O'xela Kitchen Complaint*\n\n*Customer:* ${name}\n*Order:* ${orderID}\n*Issue:* ${issue}\n*Details:* ${details}`;
+
+            // Show Success Message
+            document.getElementById('successOverlay').style.display = 'flex';
+
+            // Open WhatsApp after a short delay
+            setTimeout(() => {
+                window.open(`https://wa.me/2348143638873?text=${encodeURIComponent(message)}`);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

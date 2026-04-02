@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en-UK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Menu | O'xela Upright Kitchen Abuja</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* BRAND COLORS: Red (#c0392b), Green (#27ae60), White (#ffffff) */
+        :root {
+            --primary-red: #c0392b;
+            --primary-green: #27ae60;
+            --pure-white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--pure-white);
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            background-color: var(--primary-red);
+            padding: 15px 0;
+            border-bottom: 4px solid var(--primary-green);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo { color: white; font-weight: bold; font-size: 1.5rem; }
+        nav ul { display: flex; list-style: none; gap: 20px; margin: 0; padding: 0; }
+        nav ul li a { color: white; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
+
+        /* --- Menu Layout --- */
+        .menu-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .section-title {
+            color: var(--primary-red);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .category-title {
+            text-align: left;
+            color: var(--primary-red);
+            margin: 40px 0 20px;
+            font-size: 1.8rem;
+            border-bottom: 3px solid var(--primary-green);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .horizontal-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            
+        }
+
+        /* --- Food Cards --- */
+        .food-card {
+            background: #fff;
+            width: 200px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            padding-bottom: 20px;
+            transition: 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .food-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-green);
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .food-card h4 {
+            margin: 15px 0 5px;
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .food-card p {
+            color: var(--primary-red);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .food-card a {
+            text-decoration: none;
+            background: var(--primary-green);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">O'xela Kitchen</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="order.html"> Order</a></li>
+                <li><a href="Snacks.html">Snacks</a></li>
+                <li><a href="complaint.html">Help</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="menu-container">
+        
+        <section class="category">
+            <h1 class="section-title">Fresh Dishes</h1>
+            <p style="color: #666;">Authentic Nigerian meals prepared daily in Wuse.</p>
+            
+            <h2 class="category-title">Rice Specialities</h2>
+            <div class="horizontal-grid">
+                <div class="food-card"><img src="image/Jollof rice.jpeg"><h4>Smoky Jollof</h4><p>₦2,500</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Fried .jpeg"><h4>Fried Rice</h4><p>₦2,500</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/White.jpeg"><h4>White Rice</h4><p>₦2,000</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/coconut .jpeg"><h4>Coconut Rice</h4><p>₦2,800</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Ofada.jpeg"><h4>Ofada Rice</h4><p>₦3,500</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/native.jpeg"><h4>Native Rice</h4><p>₦2,200</p><a href="order.html">Order Now</a></div>
+            </div>
+        </section>
+
+        <section class="category">
+            <h2 class="category-title">Authentic Nigerian Soups</h2>
+            <div class="horizontal-grid">
+                <div class="food-card"><img src="image/Egusi.jpeg"><h4>Egusi Soup</h4><p>₦1,500</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Ogbono.jpeg"><h4>Ogbono Soup</h4><p>₦1,500</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Efo riro.jpeg"><h4>Efo Riro</h4><p>₦2,000</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Okra.jpeg"><h4>Okra Soup</h4><p>₦1,200</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Afang.jpeg"><h4>Afang Soup</h4><p>₦2,500</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Banga .jpeg"><h4>Banga Soup</h4><p>₦2,000</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Oha.jpeg"><h4>Oha Soup</h4><p>₦2,000</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Edikaihikon.jpeg"><h4>Edikaikong</h4><p>₦2,500</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Bitter leaf.jpeg"><h4>Bitterleaf</h4><p>₦1,800</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Ewedu.jpeg"><h4>Ewedu & Gbegiri</h4><p>₦1,000</p><a href="order.html">Order Now</a></div>
+            </div>
+        </section>
+
+        <section class="category">
+            <h2 class="category-title">Fresh Swallows</h2>
+            <div class="horizontal-grid">
+                <div class="food-card"><img src="image/Pounded yam...jpeg"><h4>Pounded Yam</h4><p>₦1,000</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Eba.jpeg"><h4>Eba</h4><p>₦500</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Amala.jpeg"><h4>Amala</h4><p>₦700</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Fufu.jpeg"><h4>Fufu</h4><p>₦500</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Semovita.jpeg"><h4>Semovita</h4><p>₦800</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/wheat.jpeg"><h4>Wheat</h4><p>₦800</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Shinkaifa.jpeg"><h4>Tuwo Shinkafa</h4><p>₦800</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Tuwo masara.jpeg"><h4>Tuwo Masara</h4><p>₦700</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Starch.jpeg"><h4>Starch</h4><p>₦1,000</p><a href="order.html">Order Now</a></div>
+                <div class="food-card"><img src="image/Plantain.jpeg"><h4>Plantain Flour</h4><p>₦1,200</p><a href="order.html">Order Now</a></div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 O'xela Upright Kitchen | Michael Okpara Street, Wuse, Abuja</p>
+    </footer>
+
+</body>
+</html>
